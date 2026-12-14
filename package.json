@@ -1,0 +1,21 @@
+{
+  "name": "productora-eventos-tbd",
+  "version": "2.0.0",
+  "description": "Hito 2 Taller de Base de Datos: seguimiento económico de eventos masivos (Express MVC + PostgreSQL)",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "psql -v ON_ERROR_STOP=1 -f sql/schema.sql -f sql/procedures.sql -f sql/seed.sql -f sql/views.sql",
+    "db:test": "psql -f sql/tests.sql"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

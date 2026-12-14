@@ -1,0 +1,58 @@
+/* Estilo mínimo: el curso no evalúa diseño web. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2430; background: #f6f7f9; }
+header { background: #1f2a44; color: #fff; padding: 10px 24px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.marca { font-weight: 700; font-size: 16px; }
+.marca span { font-weight: 400; opacity: .7; margin-left: 6px; font-size: 13px; }
+nav a { color: #cdd5e6; text-decoration: none; margin-right: 16px; }
+nav a.activo, nav a:hover { color: #fff; border-bottom: 2px solid #f0b429; }
+main { padding: 20px 24px 40px; max-width: 1400px; }
+h1 { font-size: 22px; margin: 4px 0 14px; }
+h2 { font-size: 16px; margin-top: 26px; }
+table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+th, td { padding: 6px 9px; border-bottom: 1px solid #e6e8ec; text-align: left; vertical-align: top; }
+th { background: #eef1f6; font-weight: 600; font-size: 12px; text-transform: none; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.inactivo td { color: #8a909c; }
+.nulo { color: #a0a6b2; }
+.barra, .filtros { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.filtros label { display: flex; gap: 6px; align-items: center; }
+.contador { color: #5b6170; margin-left: auto; }
+p.contador { margin: 6px 0; }
+.btn { display: inline-block; background: #2d5bd7; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; text-decoration: none; font-size: 13px; }
+.btn.chico { padding: 3px 8px; font-size: 12px; }
+.btn.peligro { background: #c0392b; }
+form.inline { display: inline; }
+td.acciones { white-space: nowrap; }
+.aviso { background: #e5f6ea; border: 1px solid #9fd5ad; padding: 8px 12px; margin-bottom: 12px; border-radius: 4px; }
+.error { background: #fdecea; border: 1px solid #f0a59c; padding: 8px 12px; margin-bottom: 12px; border-radius: 4px; }
+.nota { color: #5b6170; font-size: 13px; }
+.formulario { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 20px; background: #fff; padding: 18px; max-width: 960px; }
+.formulario label { display: flex; flex-direction: column; gap: 4px; }
+.formulario label span { font-weight: 600; font-size: 12px; }
+.formulario small { color: #6b7180; font-size: 11px; }
+input, select, textarea { padding: 5px 7px; border: 1px solid #c5cad3; border-radius: 4px; font: inherit; }
+input[readonly] { background: #eef1f6; }
+.botones { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; }
+.tag { padding: 1px 7px; border-radius: 10px; font-size: 11px; background: #e6e8ec; white-space: nowrap; }
+.tag.ok, .tag.validado { background: #d8f0de; color: #1e6b33; }
+.tag.baja, .tag.anulado { background: #f3d9d6; color: #8c2a1e; }
+.tag.pendiente { background: #fff1c7; color: #7a5a00; }
+.tag.observado { background: #ffe0c2; color: #8a4500; }
+.sem-alerta { color: #b0281a; font-weight: 700; }
+.sem-ok { color: #1e6b33; font-weight: 600; }
+.sem-provisional, .sem-sin-base { color: #7a5a00; }
+td.negativo { color: #b0281a; }
+.ficha { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; background: #fff; padding: 14px; max-width: 900px; }
+.ficha dt { font-weight: 600; }
+.ficha dd { margin: 0; }
+.acciones-gasto { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; max-width: 900px; }
+.tarjeta { background: #fff; padding: 10px; border: 1px solid #e0e3e8; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.tarjeta-reporte { background: #fff; padding: 14px; border: 1px solid #e0e3e8; border-radius: 6px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.tarjeta-reporte:hover { border-color: #2d5bd7; }
+.tarjeta-reporte span { color: #5b6170; font-size: 13px; }
+code { background: #eef1f6; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+footer { color: #8a909c; font-size: 12px; padding: 12px 24px; }
+.periodos a { margin: 0 2px; }
+.periodos a.activo { font-weight: 700; text-decoration: none; color: #1f2430; }

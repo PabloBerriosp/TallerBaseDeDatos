@@ -1,0 +1,84 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 800' width='640' height='800' font-family='Liberation Sans, Arial, sans-serif'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#222'/></marker></defs>
+<rect x='10' y='13' width='625' height='780' fill='#fff' stroke='#333' stroke-width='1.2'/>
+<line x1='10' y1='38' x2='635' y2='38' stroke='#333'/>
+<text x='322.5' y='30' text-anchor='middle' font-size='14' font-weight='700'>Productora de Eventos</text>
+<rect x='10' y='38' width='210' height='732' fill='#f6f7f9' stroke='#333'/>
+<line x1='10' y1='70' x2='220' y2='70' stroke='#999' stroke-width='0.6'/>
+<text x='115.0' y='61' text-anchor='middle' font-size='12.5' font-weight='700'>Área originadora</text>
+<rect x='220' y='38' width='208' height='732' fill='#fbfbfc' stroke='#333'/>
+<line x1='220' y1='70' x2='428' y2='70' stroke='#999' stroke-width='0.6'/>
+<text x='324.0' y='61' text-anchor='middle' font-size='12.5' font-weight='700'>Contabilidad</text>
+<rect x='428' y='38' width='207' height='732' fill='#f6f7f9' stroke='#333'/>
+<line x1='428' y1='70' x2='635' y2='70' stroke='#999' stroke-width='0.6'/>
+<text x='531.5' y='61' text-anchor='middle' font-size='12.5' font-weight='700'>Tesorería</text>
+<circle cx='117' cy='88' r='10' fill='#fff' stroke='#222' stroke-width='1.2'/>
+<rect x='40' y='110' width='152' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='116.0' y='127.0' text-anchor='middle' font-size='11.5'>T01 Registrar show</text>
+<text x='116.0' y='141.0' text-anchor='middle' font-size='11.5'>y presupuesto</text>
+<rect x='40' y='176' width='152' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='116.0' y='193.0' text-anchor='middle' font-size='11.5'>T02 Entregar</text>
+<text x='116.0' y='207.0' text-anchor='middle' font-size='11.5'>antecedente</text>
+<rect x='243' y='177' width='161' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='323.5' y='201.0' text-anchor='middle' font-size='11.5'>T03 Cargar origen</text>
+<rect x='243' y='239' width='161' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='323.5' y='256.0' text-anchor='middle' font-size='11.5'>T04 Resolver</text>
+<text x='323.5' y='270.0' text-anchor='middle' font-size='11.5'>proyecto e integridad</text>
+<polygon points='294,322 324,304 354,322 324,340' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='324' y='326' text-anchor='middle' font-size='11.5'>G1</text>
+<rect x='35' y='300' width='163' height='52' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='116.5' y='323.0' text-anchor='middle' font-size='11.5'>T11 Registrar</text>
+<text x='116.5' y='337.0' text-anchor='middle' font-size='11.5'>observación</text>
+<circle cx='117' cy='380' r='10' fill='#fff' stroke='#222' stroke-width='3'/>
+<rect x='243' y='372' width='161' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='323.5' y='389.0' text-anchor='middle' font-size='11.5'>T05 Conciliar</text>
+<text x='323.5' y='403.0' text-anchor='middle' font-size='11.5'>antecedentes</text>
+<polygon points='294,454 324,436 354,454 324,472' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='324' y='458' text-anchor='middle' font-size='11.5'>G2</text>
+<rect x='243' y='505' width='161' height='42' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='323.5' y='523.0' text-anchor='middle' font-size='11.5'>T06 Preparar gasto</text>
+<text x='323.5' y='537.0' text-anchor='middle' font-size='11.5'>o vincular existente</text>
+<rect x='453' y='505' width='161' height='42' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='533.5' y='523.0' text-anchor='middle' font-size='11.5'>T07 Revisar</text>
+<text x='533.5' y='537.0' text-anchor='middle' font-size='11.5'>respaldo y atribución</text>
+<polygon points='504,592 534,574 564,592 534,610' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='534' y='596' text-anchor='middle' font-size='11.5'>G3</text>
+<rect x='453' y='633' width='161' height='38' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='533.5' y='656.0' text-anchor='middle' font-size='11.5'>T08 Validar gasto</text>
+<rect x='453' y='698' width='161' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='533.5' y='715.0' text-anchor='middle' font-size='11.5'>T09 Registrar ingresos,</text>
+<text x='533.5' y='729.0' text-anchor='middle' font-size='11.5'>ticketing y pagos</text>
+<rect x='243' y='698' width='161' height='40' rx='7' fill='#fff' stroke='#222' stroke-width='1.1'/>
+<text x='323.5' y='715.0' text-anchor='middle' font-size='11.5'>T10 Consolidar</text>
+<text x='323.5' y='729.0' text-anchor='middle' font-size='11.5'>y revisar resultado</text>
+<circle cx='117' cy='718' r='10' fill='#fff' stroke='#222' stroke-width='3'/>
+<path d='M117 98 L117 110' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M116 150 L116 176' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M192 196 L243 196' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M324 217 L324 239' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M324 279 L324 304' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M294 322 L198 322' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='235' y='315' font-size='10.5' text-anchor='start' fill='#333'>No</text>
+<path d='M324 340 L324 372' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='331' y='360' font-size='10.5' text-anchor='start' fill='#333'>Sí</text>
+<path d='M116 352 L116 370' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M324 412 L324 436' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M324 472 L324 505' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='331' y='493' font-size='10.5' text-anchor='start' fill='#333'>Existente</text>
+<path d='M354 454 L420 454 L420 516 L404 516' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='373' y='447' font-size='10.5' text-anchor='start' fill='#333'>Nuevo</text>
+<path d='M294 454 L211 454 L211 343 L198 343' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='247' y='447' font-size='10.5' text-anchor='start' fill='#333'>Duda</text>
+<path d='M404 536 L453 536' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)' marker-start="url(#ar)"/>
+<path d='M534 547 L534 574' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M564 592 L625 592 L625 758 L23 758 L23 326 L35 326' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='577' y='585' font-size='10.5' text-anchor='start' fill='#333'>No</text>
+<path d='M534 610 L534 633' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<text x='541' y='625' font-size='10.5' text-anchor='start' fill='#333'>Sí</text>
+<path d='M534 671 L534 698' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M453 718 L404 718' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<path d='M243 718 L127 718' fill='none' stroke='#222' stroke-width='1.1' marker-end='url(#ar)'/>
+<line x1='10' y1='770' x2='635' y2='770' stroke='#bbb' stroke-width='0.6'/>
+<text x='322.5' y='785' text-anchor='middle' font-size='10.5' fill='#444'>G1 integridad · G2 identidad económica · G3 revisión independiente</text>
+</svg>
