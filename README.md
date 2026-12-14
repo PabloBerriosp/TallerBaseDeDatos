@@ -4,6 +4,9 @@ Proyecto semestral de **Taller de Base de Datos (USACH, 2-2026)**, Hito 2: imple
 
 Integrantes: Pablo Berríos · Julio Paz · Fernando Ríos — Docente: José Guerra
 
+**Aplicación publicada:** https://productora-eventos-tbd.onrender.com (Render, plan gratuito: si estuvo 15 minutos sin visitas, la primera carga tarda cerca de un minuto).  
+**Base de datos:** Neon (PostgreSQL 18), región AWS US West 2, zona horaria America/Santiago.
+
 ## Estructura
 
 ```
@@ -95,7 +98,7 @@ Claves de reporte: `q1`, `q2`, `q3`, `q4`, `q4c`, `kpi1`, `alertas`, `kpi2`, `re
 
 La idea es que el profesor entre por una URL. Ambos servicios tienen plan gratuito sin tarjeta.
 
-1. **Base de datos en [Neon](https://neon.tech)**: crear un proyecto (PostgreSQL 16), copiar la *connection string* y cargar los scripts desde tu computador:
+1. **Base de datos en [Neon](https://neon.tech)**: crear un proyecto (PostgreSQL 16 o superior; el despliegue actual usa 18), copiar la *connection string* y cargar los scripts desde tu computador:
 
    ```bash
    psql "<connection-string>" -v ON_ERROR_STOP=1 -f sql/schema.sql -f sql/procedures.sql -f sql/seed.sql -f sql/views.sql
