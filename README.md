@@ -4,7 +4,7 @@ Proyecto semestral de **Taller de Base de Datos (USACH, 2-2026)**, Hito 2: imple
 
 Integrantes: Pablo Berríos · Julio Paz · Fernando Ríos — Docente: José Guerra
 
-**Aplicación publicada:** https://productora-eventos-tbd.onrender.com (Render, plan gratuito: si estuvo 15 minutos sin visitas, la primera carga tarda cerca de un minuto).  
+**Aplicación publicada:** https://productora-eventos-tbd.onrender.com 
 **Base de datos:** Neon (PostgreSQL 18), región AWS US West 2, zona horaria America/Santiago.
 
 ## Estructura
