@@ -1,0 +1,17 @@
+# Despliegue en Render (plan gratuito). La base de datos vive en Neon
+# (plan gratuito); su URL se carga como variable secreta en el panel de Render.
+services:
+  - type: web
+    name: productora-eventos-tbd
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /reportes
+    envVars:
+      - key: DATABASE_URL
+        sync: false        # se ingresa a mano en el panel; no queda en el repositorio
+      - key: DB_SCHEMA
+        value: productora
+      - key: NODE_VERSION
+        value: "20"
