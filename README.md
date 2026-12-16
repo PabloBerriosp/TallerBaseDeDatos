@@ -40,8 +40,8 @@ docs/capturas/         Capturas usadas en el informe
 1. **Clonar e instalar dependencias**
 
    ```bash
-   git clone <url-del-repositorio>
-   cd productora-eventos-tbd
+   git clone https://github.com/PabloBerriosp/TallerBaseDeDatos.git
+   cd TallerBaseDeDatos
    npm install
    ```
 
