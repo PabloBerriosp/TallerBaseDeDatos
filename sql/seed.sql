@@ -6,6 +6,7 @@
 --  Casos borde incluidos a propósito:
 --   * Recinto sin eventos (Estadio Ester Roa) y artista sin eventos
 --     (Coro Andino Raíces) → comprobaciones con LEFT JOIN.
+--   * Comuna sin recintos (Providencia).
 --   * Contraparte sin gastos (Benjamín Araya) y evento planificado sin gastos
 --     (PRJ-2027-001).
 --   * NULL válidos: rec_numero S/N, con_email, eva_honorario_estimado_clp por
@@ -19,7 +20,7 @@
 SET search_path TO productora, public;
 BEGIN;
 
--- COMUNA (9; FNBC: la comuna determina la ciudad)
+-- COMUNA (10; FNBC: la comuna determina la ciudad; id 10 sin recintos)
 INSERT INTO comuna (com_id, com_nombre, com_ciudad) OVERRIDING SYSTEM VALUE VALUES
     (1, 'Santiago', 'Santiago'),
     (2, 'Ñuñoa', 'Santiago'),
@@ -29,7 +30,8 @@ INSERT INTO comuna (com_id, com_nombre, com_ciudad) OVERRIDING SYSTEM VALUE VALU
     (6, 'Las Condes', 'Santiago'),
     (7, 'Vitacura', 'Santiago'),
     (8, 'Concepción', 'Concepción'),
-    (9, 'Mostazal', 'San Francisco de Mostazal');
+    (9, 'Mostazal', 'San Francisco de Mostazal'),
+    (10, 'Providencia', 'Santiago');
 
 -- RECINTO (12; id 11 sin eventos, id 12 dado de baja)
 INSERT INTO recinto (rec_id, com_id, rec_nombre, rec_tipo, rec_calle, rec_numero, rec_capacidad, rec_activo, rec_fecha_baja) OVERRIDING SYSTEM VALUE VALUES
