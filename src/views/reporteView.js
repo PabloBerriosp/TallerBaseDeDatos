@@ -36,7 +36,9 @@ function tabla(columnas, filas, formatos) {
     let clase = tipo === 'clp' || tipo === 'pct' ? 'num' : '';
     if (c === 'semaforo') clase += ` sem-${String(f[c]).replace(' ', '-').toLowerCase()}`;
     if (c === 'resultado_economico' && Number(f[c]) < 0) clase += ' negativo';
-    return `<td class="${clase}">${formatear(f[c], tipo)}</td>`;
+    // Porcentaje NULL = denominador cero (evento sin presupuesto o sin gastos): "sin base", no 0 % ni 100 %
+    const sinBase = tipo === 'pct' && f[c] === null;
+    return `<td class="${clase}">${sinBase ? '<span class="nulo">sin base</span>' : formatear(f[c], tipo)}</td>`;
   }).join('')}</tr>`).join('');
   return `<table><thead><tr>${thead}</tr></thead><tbody>${tbody || `<tr><td colspan="${columnas.length}">Sin resultados</td></tr>`}</tbody></table>`;
 }
