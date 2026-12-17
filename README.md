@@ -1,11 +1,25 @@
 # Productora de Eventos · Seguimiento económico de eventos masivos
 
-Proyecto semestral de **Taller de Base de Datos (USACH, 2-2026)**, Hito 2: implementación física en PostgreSQL, backend MVC con Express.js y consultas analíticas encapsuladas en vistas.
+Aplicación web para consolidar la información económica de cada show de una productora de eventos: presupuesto original y sus revisiones, gastos con sus documentos de respaldo, pagos, ingresos y ventas de las ticketeras, con indicadores de desviación de costos y cobertura documental.
 
-Integrantes: Pablo Berríos · Julio Paz · Fernando Ríos — Docente: José Guerra
+Autores: Pablo Berríos · Julio Paz · Fernando Ríos
 
-**Aplicación publicada:** https://productora-eventos-tbd.onrender.com 
+**Aplicación publicada:** https://productora-eventos-tbd.onrender.com  
 **Base de datos:** Neon (PostgreSQL 18), región AWS US West 2, zona horaria America/Santiago.
+
+## Arquitectura
+
+```
+Navegador ──HTTP──▶ Render (Node.js + Express, MVC) ──SQL con parámetros──▶ Neon (PostgreSQL)
+                     rutas → controladores → modelos               tablas, triggers, procedimientos
+                                  ↓                                y vistas analíticas
+                               vistas HTML
+```
+
+- **Base de datos (Neon):** guarda los datos y también las reglas del negocio. Las restricciones, los triggers y los procedimientos almacenados rechazan cualquier dato inválido, venga de la aplicación o de otro cliente. Los indicadores se calculan en vistas.
+- **Aplicación (Render):** Express con arquitectura Modelo–Vista–Controlador. Solo los modelos contienen SQL; los controladores coordinan y traducen los errores del motor a mensajes; las vistas generan el HTML.
+- **Conexión:** la aplicación entra con el usuario `productora_app`, que puede leer, insertar y actualizar, pero no borrar. La cadena de conexión está en la variable secreta `DATABASE_URL` de Render.
+- **Despliegue:** Render publica automáticamente cada cambio que llega a la rama `main`. En el plan gratuito, el servicio se suspende tras 15 minutos sin visitas y la primera carga posterior tarda cerca de un minuto; los datos no se pierden porque están en Neon.
 
 ## Estructura
 
@@ -27,13 +41,13 @@ src/
   routes/index.js      URL → acción del controlador
   utils/               Formato, escape HTML y traducción de errores
 public/estilos.css
-docs/capturas/         Capturas usadas en el informe
+docs/                  Informe del proyecto, diagramas y capturas de la aplicación
 ```
 
 ## Requisitos
 
 - Node.js 18 o superior
-- PostgreSQL 14 o superior (probado en 16) y el cliente `psql`
+- PostgreSQL 16 o superior y el cliente `psql`
 
 ## Puesta en marcha local
 
@@ -94,45 +108,18 @@ docs/capturas/         Capturas usadas en el informe
 
 Claves de reporte: `q1`, `q2`, `q3`, `q4`, `q4c`, `kpi1`, `alertas`, `kpi2`, `resultado`. La división con parámetros completos está en `/reportes/division?tipo=CONCIERTO&d1=2026-01-01&d2=2027-01-01`.
 
-## Publicación gratuita en la nube (Neon + Render)
+## Publicación en la nube (Neon + Render)
 
-La idea es que el profesor entre por una URL. Ambos servicios tienen plan gratuito sin tarjeta.
-
-1. **Base de datos en [Neon](https://neon.tech)**: crear un proyecto (PostgreSQL 16 o superior; el despliegue actual usa 18), copiar la *connection string* y cargar los scripts desde tu computador:
+1. **Base de datos en [Neon](https://neon.tech):** crear un proyecto (PostgreSQL 16 o superior), copiar la *connection string* y cargar los scripts:
 
    ```bash
    psql "<connection-string>" -v ON_ERROR_STOP=1 -f sql/schema.sql -f sql/procedures.sql -f sql/seed.sql -f sql/views.sql
+   psql "<connection-string>" -v app_password='<clave>' -f sql/roles.sql
    ```
 
-2. **Aplicación en [Render](https://render.com)**: *New → Blueprint* sobre este repositorio (usa `render.yaml`). En el panel, cargar la variable secreta `DATABASE_URL` con la connection string de Neon. Render entrega una URL pública `https://productora-eventos-tbd.onrender.com`.
-3. El plan gratuito de Render apaga el servicio tras 15 minutos sin tráfico; la primera visita tarda cerca de un minuto en despertarlo. Neon (gratis, sin tarjeta) entrega 1 GB por proyecto, de sobra para este poblado. Conviene abrir la URL unos minutos antes de mostrarla.
+2. **Aplicación en [Render](https://render.com):** crear un servicio web desde este repositorio, con `npm install` como comando de construcción y `npm start` como comando de inicio (o *New → Blueprint*, que usa `render.yaml`). Cargar la variable secreta `DATABASE_URL` con la conexión del usuario `productora_app` y `DB_SCHEMA=productora`.
 
 Ninguna credencial queda en el repositorio: en local van en `.env` (ignorado por Git) y en la nube en el panel del proveedor.
-
-## Reparto del trabajo y commits
-
-El profesor revisará el historial de Git y preguntará a cada integrante qué hizo. Cada persona debe hacer sus propios commits sobre su parte:
-
-| Integrante | Parte sugerida |
-|---|---|
-| Pablo Berríos | `sql/schema.sql`, `sql/procedures.sql`, `sql/tests.sql` (modelo físico, triggers y procedimientos) |
-| Julio Paz | `src/models`, `src/controllers`, `src/routes`, `sql/roles.sql` (backend MVC y seguridad) |
-| Fernando Ríos | `sql/seed.sql`, `sql/views.sql`, `src/views`, despliegue (datos, KPIs y reportes) |
-
-## Prácticas del curso aplicadas
-
-| Clase | Práctica | Dónde |
-|---|---|---|
-| 1E | División con doble NOT EXISTS y con HAVING COUNT | `vw_q4_*`, `fn_q4_contrapartes_todos` |
-| 3 | KPIs calculados por vistas | `vw_kpi1_*`, `vw_kpi2_*` |
-| 4 | Normalización hasta FNBC (comuna → ciudad) | tabla `comuna` |
-| 4B | UUID en transaccionales, BIGINT en maestras | todas las PK |
-| 4B | NUMERIC para dinero, TIMESTAMPTZ, TSTZRANGE con EXCLUDE | `*_clp`, `eve_periodo_uso` |
-| 4B | JSONB con CHECK e índice GIN | `registro_origen.reg_metadata` |
-| 4B | Borrado lógico y auditoría (system versioning emulado) | `*_activo`, `auditoria_gasto` |
-| 4B | RACI → GRANT, mínimo privilegio, Row-Level Security | `sql/roles.sql` |
-| 4B | Sanity checks del DDL | `sql/tests.sql` |
-| C | `SELECT … FOR UPDATE`, orden de bloqueo, particionamiento | `sql/procedures.sql`, `corte_venta` |
 
 ## Decisiones de diseño
 
@@ -141,4 +128,9 @@ El profesor revisará el historial de Git y preguntará a cada integrante qué h
 - **La BD se protege a sí misma**: duplicados (UNIQUE), dominios (CHECK) y reglas de negocio RGN01–RGN09 (triggers) se validan en el motor; el backend solo traduce el error a un mensaje.
 - **Sin inyección SQL**: todo acceso pasa por `db.query(texto, parametros)` con marcadores `$n`. Los nombres de vistas y columnas filtrables provienen de una lista blanca fija en `reporteModel.js`.
 - **Triggers y procedimientos**: los triggers reaccionan solos a cada INSERT/UPDATE (por ejemplo, resolver el código de proyecto de un documento o impedir un sobrepago); los procedimientos se invocan con `CALL` desde la aplicación o de forma programada y usan `SELECT … FOR UPDATE` para que dos usuarios no paguen ni concilien el mismo gasto a la vez.
-- **Consultas analíticas en vistas**: el controlador nunca contiene SQL analítico; el modelo ejecuta `SELECT * FROM vw_… WHERE … = $1`.
+- **Consultas analíticas en vistas**: el controlador nunca contiene SQL analítico; el modelo ejecuta `SELECT * FROM vw_… WHERE … = $1`. Los indicadores se filtran por período con parámetros sobre la fecha del show.
+- **Tipos de datos**: UUID como clave de las tablas transaccionales y BIGINT IDENTITY en las maestras; `NUMERIC(14,0)` para montos en CLP; `TIMESTAMPTZ` para instantes; `TSTZRANGE` con una restricción `EXCLUDE` para que un recinto no tenga dos montajes a la vez; `JSONB` validado con CHECK e índice GIN para los datos propios de cada fuente documental.
+- **Normalización**: el esquema está en FNBC; por ejemplo, la ciudad depende de la comuna, por eso `comuna` es una tabla aparte.
+- **Auditoría**: un trigger guarda en `auditoria_gasto` la versión anterior y la nueva de cada cambio de un gasto, con el usuario y el instante.
+- **Seguridad**: un rol por área (administración, contabilidad, tesorería, finanzas, gerencia y auditor externo) con el mínimo privilegio, permisos por columna y Row-Level Security: el auditor externo solo ve los gastos de eventos cerrados.
+- **Concurrencia y volumen**: los procedimientos bloquean con `SELECT … FOR UPDATE` siempre en el mismo orden (evento → gasto → documento) para evitar interbloqueos; `corte_venta` está particionada por año.
