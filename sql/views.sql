@@ -107,6 +107,10 @@ SELECT t.eve_tipo_show,
 
 -- Q4 (variante de conteo estricto con HAVING COUNT), útil para verificar la
 -- vista anterior y para mostrar la cobertura parcial de cada contraparte.
+-- El HAVING deja fuera las coberturas parciales de un solo evento, pero conserva
+-- siempre las completas: si el tipo de show tiene un único evento cerrado, una
+-- contraparte con gasto en él cubre todo el divisor. Así, las filas con
+-- cubre_todos = TRUE son exactamente las de vw_q4_contraparte_todos_eventos.
 CREATE OR REPLACE VIEW vw_q4_cobertura_contraparte AS
 WITH s AS (                       -- conjunto divisor por tipo de show
     SELECT eve_tipo_show, COUNT(*) AS total_eventos
@@ -127,8 +131,10 @@ SELECT eve_tipo_show,
  WHERE gas_estado = 'VALIDADO'
    AND eve_estado = 'CERRADO'
    AND eve_activo
+   AND con_activo
  GROUP BY eve_tipo_show, con_id, con_nombre, s.total_eventos
-HAVING COUNT(DISTINCT eve_codigo) >= 2;
+HAVING COUNT(DISTINCT eve_codigo) >= 2
+    OR COUNT(DISTINCT eve_codigo) = s.total_eventos;
 
 -- Q4 con los parámetros completos del Hito 1 (t, d1, d2). Una vista no
 -- recibe parámetros, por eso se encapsula en una función SQL.
@@ -137,7 +143,8 @@ CREATE OR REPLACE FUNCTION fn_q4_contrapartes_todos(p_tipo VARCHAR, p_d1 DATE, p
 RETURNS TABLE (con_id INTEGER, con_nombre VARCHAR) AS $$
     SELECT c.con_id, c.con_nombre
       FROM contraparte c
-     WHERE EXISTS (SELECT 1 FROM evento
+     WHERE c.con_activo
+       AND EXISTS (SELECT 1 FROM evento
                     WHERE eve_estado = 'CERRADO' AND eve_activo AND eve_tipo_show = p_tipo
                       AND eve_fecha_show >= p_d1 AND eve_fecha_show < p_d2)
        AND NOT EXISTS (
