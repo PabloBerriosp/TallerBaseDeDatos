@@ -1,9 +1,33 @@
-// Modelo de reportes analíticos. Las consultas complejas viven en la BD como
-// vistas (sql/views.sql); aquí solo se ejecuta SELECT * FROM vw_... con filtros
-// parametrizados. El nombre de la vista y de las columnas filtrables proviene
-// de una lista blanca fija, nunca de la entrada del usuario.
+/**
+ * ============================================================================
+ * MODELO / REPOSITORIO DE REPORTES ANALÍTICOS Y KPIs (VISTAS SQL)
+ * ============================================================================
+ * Centraliza el catálogo declarativo de reportes, consultas de álgebra relacional
+ * (Q1–Q4) e indicadores de gestión (KPI 1, KPI 2, alertas RGN10 y resultado).
+ *
+ * Arquitectura y seguridad:
+ * - Separación SQL/App: Toda la lógica de agregación, joins complejos y división
+ *   relacional vive en PostgreSQL (`sql/views.sql`) como vistas (`vw_...`) o
+ *   funciones (`fn_...`).
+ * - Prevención estricta de SQL Injection: Tanto el nombre de la vista (`def.vista`),
+ *   las cláusulas de filtro (`f.sql`) y el ordenamiento (`def.orden`) provienen
+ *   exclusivamente del diccionario interno `REPORTES` (lista blanca), nunca de
+ *   parámetros arbitrarios enviados por el cliente. Los valores de filtro se
+ *   enlazan siempre mediante marcadores posicionales ($1, $2...).
+ */
+
 const db = require('../config/db');
 
+/**
+ * Catálogo maestro de reportes disponibles en el sistema.
+ * Cada entrada define:
+ * - `titulo` y `descripcion`: Metadatos mostrados en el índice y cabecera del reporte.
+ * - `vista`: Nombre exacto de la vista SQL en PostgreSQL.
+ * - `filtros`: Arreglo de filtros permitidos en la query string (con placeholder `?`
+ *              que luego se transforma dinámicamente a `$1`, `$2`, etc.).
+ * - `orden`: Cláusula `ORDER BY` por defecto.
+ * - `formatos`: Mapa columna -> tipo de formateo visual en la vista ('clp', 'fecha', 'pct', 'bool').
+ */
 const REPORTES = {
   q1: {
     titulo: 'Q1 · Gastos fuera del canal de compras',
@@ -55,9 +79,16 @@ const REPORTES = {
     filtros: [
       { nombre: 'd1', etiqueta: 'Shows desde', tipo: 'date', sql: 'eve_fecha_show >= ?' },
       { nombre: 'd2', etiqueta: 'hasta (excluido)', tipo: 'date', sql: 'eve_fecha_show < ?' },
-      { nombre: 'semaforo', etiqueta: 'Semáforo', tipo: 'semaforo', sql: 'semaforo = ?' }],
+      { nombre: 'semaforo', etiqueta: 'Semáforo', tipo: 'semaforo', sql: 'semaforo = ?' }
+    ],
     orden: 'eve_codigo',
-    formatos: { eve_fecha_show: 'fecha', presupuesto_original: 'clp', estimacion_revisada: 'clp', costo_incurrido: 'clp', desviacion_pct: 'pct' },
+    formatos: {
+      eve_fecha_show: 'fecha',
+      presupuesto_original: 'clp',
+      estimacion_revisada: 'clp',
+      costo_incurrido: 'clp',
+      desviacion_pct: 'pct'
+    },
   },
   alertas: {
     titulo: 'RGN10 · Categorías con sobrecosto sobre 5 %',
@@ -66,9 +97,16 @@ const REPORTES = {
     filtros: [
       { nombre: 'd1', etiqueta: 'Shows desde', tipo: 'date', sql: 'eve_fecha_show >= ?' },
       { nombre: 'd2', etiqueta: 'hasta (excluido)', tipo: 'date', sql: 'eve_fecha_show < ?' },
-      { nombre: 'eve_codigo', etiqueta: 'Evento', tipo: 'evento', sql: 'eve_codigo = ?' }],
+      { nombre: 'eve_codigo', etiqueta: 'Evento', tipo: 'evento', sql: 'eve_codigo = ?' }
+    ],
     orden: 'sobrecosto_pct DESC',
-    formatos: { eve_fecha_show: 'fecha', presupuesto_original: 'clp', costo_incurrido: 'clp', sobrecosto_clp: 'clp', sobrecosto_pct: 'pct' },
+    formatos: {
+      eve_fecha_show: 'fecha',
+      presupuesto_original: 'clp',
+      costo_incurrido: 'clp',
+      sobrecosto_clp: 'clp',
+      sobrecosto_pct: 'pct'
+    },
   },
   kpi2: {
     titulo: 'KPI 2 · Cobertura documental del gasto validado',
@@ -88,33 +126,70 @@ const REPORTES = {
     filtros: [
       { nombre: 'd1', etiqueta: 'Shows desde', tipo: 'date', sql: 'eve_fecha_show >= ?' },
       { nombre: 'd2', etiqueta: 'hasta (excluido)', tipo: 'date', sql: 'eve_fecha_show < ?' },
-      { nombre: 'eve_tipo_show', etiqueta: 'Tipo de show', tipo: 'tipo_show', sql: 'eve_tipo_show = ?' }],
+      { nombre: 'eve_tipo_show', etiqueta: 'Tipo de show', tipo: 'tipo_show', sql: 'eve_tipo_show = ?' }
+    ],
     orden: 'eve_codigo',
-    formatos: { eve_fecha_show: 'fecha', ticketing_neto: 'clp', otros_ingresos: 'clp', ingreso_economico: 'clp', costo_incurrido: 'clp', resultado_economico: 'clp' },
+    formatos: {
+      eve_fecha_show: 'fecha',
+      ticketing_neto: 'clp',
+      otros_ingresos: 'clp',
+      ingreso_economico: 'clp',
+      costo_incurrido: 'clp',
+      resultado_economico: 'clp'
+    },
   },
 };
 
+/**
+ * Ejecuta dinámicamente un reporte registrado en `REPORTES` aplicando solo los
+ * filtros declarados en su definición que vengan con valor no vacío en `valores`.
+ *
+ * @param {string} clave - Identificador del reporte (ej. 'q1', 'kpi1', 'resultado').
+ * @param {Object} [valores={}] - Parámetros recibidos desde `req.query`.
+ * @returns {Promise<{def: Object, rows: Array<Object>, columnas: Array<string>}|null>}
+ *          Definición, filas resultantes y nombres de columnas devueltos por PostgreSQL,
+ *          o `null` si la clave no existe.
+ */
 async function consultar(clave, valores = {}) {
   const def = REPORTES[clave];
   if (!def) return null;
+
   const condiciones = [];
   const parametros = [];
+
+  // Recorre únicamente los filtros permitidos para este reporte (lista blanca)
   for (const f of def.filtros) {
     const v = valores[f.nombre];
     if (v !== undefined && v !== null && String(v).trim() !== '') {
       parametros.push(String(v).trim());
+      // Reemplaza el placeholder genérico '?' por el índice posicional de Postgres ($1, $2...)
       condiciones.push(f.sql.replace('?', `$${parametros.length}`));
     }
   }
+
   const where = condiciones.length ? ` WHERE ${condiciones.join(' AND ')}` : '';
   const { rows, fields } = await db.query(
     `SELECT * FROM ${def.vista}${where} ORDER BY ${def.orden}`,
     parametros
   );
-  return { def, rows, columnas: fields.map((f) => f.name) };
+
+  return {
+    def,
+    rows,
+    // Extrae el orden exacto de columnas retornado por el motor para renderizar la tabla
+    columnas: fields.map((f) => f.name)
+  };
 }
 
-// Q4 con todos los parámetros del álgebra (t, d1, d2) mediante la función SQL.
+/**
+ * Ejecuta la consulta de división relacional Q4 parametrizada por tipo de show
+ * y rango de fechas [d1, d2) invocando la función almacenada `fn_q4_contrapartes_todos`.
+ *
+ * @param {string} tipo - Tipo de show (ej. 'CONCIERTO', 'FESTIVAL').
+ * @param {string} d1 - Fecha inicial inclusive (YYYY-MM-DD).
+ * @param {string} d2 - Fecha final exclusiva (YYYY-MM-DD).
+ * @returns {Promise<Array<{con_id: number, con_nombre: string}>>} Contrapartes presentes en todos los eventos del rango.
+ */
 async function divisionParametrizada(tipo, d1, d2) {
   const { rows } = await db.query(
     'SELECT con_id, con_nombre FROM fn_q4_contrapartes_todos($1, $2, $3)',
@@ -123,4 +198,8 @@ async function divisionParametrizada(tipo, d1, d2) {
   return rows;
 }
 
-module.exports = { REPORTES, consultar, divisionParametrizada };
+module.exports = {
+  REPORTES,
+  consultar,
+  divisionParametrizada
+};
